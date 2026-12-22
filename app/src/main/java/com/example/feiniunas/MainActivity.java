@@ -20,6 +20,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -169,6 +170,7 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams downloadParams = new LinearLayout.LayoutParams(-1, dp(48));
         downloadParams.setMargins(0, dp(8), 0, 0);
         updateCard.addView(downloadButton, downloadParams);
+        addSupportSection(updateCard);
         content.addView(updateCard);
 
         notesCard = card();
@@ -204,6 +206,50 @@ public final class MainActivity extends Activity {
         });
         content.addView(helpCard);
         return scroll;
+    }
+
+    /** 自愿支持作者，与模块功能、更新和问题反馈完全无关。 */
+    private void addSupportSection(LinearLayout parent) {
+        TextView divider = new TextView(this);
+        divider.setBackgroundColor(color("outline"));
+        LinearLayout.LayoutParams dividerParams = new LinearLayout.LayoutParams(-1, dp(1));
+        dividerParams.setMargins(0, dp(18), 0, dp(6));
+        parent.addView(divider, dividerParams);
+
+        LinearLayout support = new LinearLayout(this);
+        support.setOrientation(LinearLayout.VERTICAL);
+        support.setVisibility(View.GONE);
+        TextView title = text("支持作者", 16, color("text_primary"));
+        title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        support.addView(title);
+        TextView hint = text("如果这个项目对你有帮助，可以自愿请作者喝杯奶茶。不赞赏也能使用全部功能。",
+                13, color("text_secondary"));
+        hint.setPadding(0, dp(4), 0, dp(10));
+        support.addView(hint);
+        ImageView image = new ImageView(this);
+        image.setImageResource(R.drawable.reward_qrcode);
+        image.setAdjustViewBounds(true);
+        image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        image.setBackgroundColor(0xFFFFFFFF);
+        image.setContentDescription("作者的微信赞赏码");
+        LinearLayout.LayoutParams imageParams = new LinearLayout.LayoutParams(dp(250), dp(250));
+        imageParams.gravity = Gravity.CENTER_HORIZONTAL;
+        support.addView(image, imageParams);
+        TextView scan = text("微信扫一扫，或长按二维码识别", 13, color("text_secondary"));
+        scan.setGravity(Gravity.CENTER);
+        scan.setPadding(0, dp(8), 0, dp(6));
+        support.addView(scan);
+
+        Button supportButton = new Button(this);
+        supportButton.setText("支持作者  ·  微信赞赏（自愿）");
+        supportButton.setTextColor(color("primary"));
+        supportButton.setOnClickListener(v -> {
+            boolean show = support.getVisibility() != View.VISIBLE;
+            support.setVisibility(show ? View.VISIBLE : View.GONE);
+            supportButton.setText(show ? "收起赞赏码" : "支持作者  ·  微信赞赏（自愿）");
+        });
+        parent.addView(supportButton, new LinearLayout.LayoutParams(-1, dp(48)));
+        parent.addView(support, new LinearLayout.LayoutParams(-1, -2));
     }
 
     private void checkForUpdates() {

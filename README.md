@@ -19,7 +19,7 @@
 
 | 组件 | 已验证版本 |
 | --- | --- |
-| 手机系统 | ColorOS 17 / Android 16（API 36） |
+| 手机系统 | PKR110 / ColorOS 16.0.2.400 / Android 16（API 36） |
 | 设备空间 | `com.heytap.mydevices` 17.25.20 |
 | 相册 | `com.coloros.gallery3d` 17.24.14 |
 | 设备快连 | 需使用能正确接收飞牛登录广播的版本 |
