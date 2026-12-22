@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Feiniu NAS Hook</string>
+    <string name="github_repository" translatable="false"></string>
+</resources>
