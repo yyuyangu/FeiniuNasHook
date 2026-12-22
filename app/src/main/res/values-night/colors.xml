@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window_background">#111715</color>
+    <color name="surface">#1B2321</color>
+    <color name="primary">#79CFC0</color>
+    <color name="text_primary">#E7EEEC</color>
+    <color name="text_secondary">#A5B3AF</color>
+    <color name="outline">#35423F</color>
+    <color name="success">#79CFC0</color>
+    <color name="button_text">#10211D</color>
+</resources>
