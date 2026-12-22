@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     package="com.example.feiniunas"
     android:versionCode="2"
-    android:versionName="1.1.0">
+    android:versionName="1.1.0"
+    tools:ignore="ManifestPackage">
 
     <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="34" />
     <uses-permission android:name="android.permission.INTERNET" />
@@ -33,10 +35,7 @@
             android:value="解锁 ColorOS 相册的飞牛 NAS 备份功能" />
         <meta-data
             android:name="xposedscope"
-            android:value="com.coloros.gallery3d" />
-        <meta-data
-            android:name="xposedscope"
-            android:value="com.heytap.mydevices" />
+            android:resource="@array/xposed_scope" />
         <meta-data
             android:name="xposedminversion"
             android:value="82" />
